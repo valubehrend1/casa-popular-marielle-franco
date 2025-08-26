@@ -131,7 +131,7 @@ const Home: React.FC = () => {
 
         <DonateButton
           as='a'
-          href='https://spenden.twingle.de/bildung-von-unten-e-v/spende-la-voz-del-jaguar/tw67a4eb54b41ff/page'
+          href='https://spenden.twingle.de/bildung-von-unten-e-v/casa-popular-marielle-franco/tw689c2af51deac/page'
           target='_blank'
           rel='noopener noreferrer'
         >

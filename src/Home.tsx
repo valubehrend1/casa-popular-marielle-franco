@@ -1,7 +1,9 @@
-import type React from 'react';
+import { Box, Button, ButtonProps, Typography } from '@mui/material';
 import { styled } from '@mui/material/styles';
-import { Box, Button, Typography, ButtonProps } from '@mui/material';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
 import Logo from './assets/logo.png';
+import LanguageSwitcher from './LanguageSwitcher';
 
 import BackgroundImage from './assets/fondo.png';
 
@@ -107,26 +109,31 @@ const DonateButton = styled(Button)<LinkButtonProps>(({ theme }) => ({
   },
 }));
 
-// Componente principal
 const Home: React.FC = () => {
+  const { t } = useTranslation();
+  const title = t('title', { defaultValue: '' });
+
   return (
     <Container>
+      <LanguageSwitcher />
+
       <Content>
         <Box mb={4}>
-          <ImgLogo src={Logo || '/placeholder.svg'} alt='Logo' />
-          <Subtitle variant='subtitle1'>solmstraße 18, 10961, Berlin</Subtitle>
+          <ImgLogo src={Logo} alt='Logo' />
+          <Subtitle variant='subtitle1'>{t('address')}</Subtitle>
         </Box>
 
         <Title variant='h2' size='large'>
-          Un lugar de encuentro
-          <br />
-          y resistencia
+          {title.split('\n').map((line, i) => (
+            <React.Fragment key={i}>
+              {line}
+              <br />
+            </React.Fragment>
+          ))}
         </Title>
 
         <Highlight>
-          <Typography variant='body2'>
-            Con tu ayuda podemos seguir creciendo
-          </Typography>
+          <Typography variant='body2'>{t('highlight')}</Typography>
         </Highlight>
 
         <DonateButton
@@ -135,7 +142,7 @@ const Home: React.FC = () => {
           target='_blank'
           rel='noopener noreferrer'
         >
-          Aportar
+          {t('donate')}
         </DonateButton>
       </Content>
     </Container>
